@@ -28,6 +28,10 @@ export default function ContentStudio({ user }: { user: Models.User<Models.Prefe
   const [scheduledAt, setScheduledAt] = useState("");
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState("");
+  const [aiImagePrompt, setAiImagePrompt] = useState("");
+  const [aiImageStyle, setAiImageStyle] = useState("photorealistic");
+  const [aiImageAspect, setAiImageAspect] = useState("square");
+  const [aiImageBusy, setAiImageBusy] = useState(false);
   const [status, setStatus] = useState<"draft" | "queued">("draft");
   const [busy, setBusy] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
@@ -102,6 +106,38 @@ export default function ContentStudio({ user }: { user: Models.User<Models.Prefe
     } finally { setAiBusy(false); }
   }
 
+
+  async function generateAIImage() {
+    if (aiImagePrompt.trim().length < 8) { setNotice("Describe the image in at least 8 characters."); return; }
+    setAiImageBusy(true); setNotice("");
+    try {
+      const execution = await functions.createExecution({
+        functionId: "postflow-ai-image",
+        body: JSON.stringify({ prompt: aiImagePrompt.trim(), style: aiImageStyle, aspectRatio: aiImageAspect }),
+        async: false
+      });
+      if (execution.status === "failed") {
+        let failure = "The image generation function failed.";
+        try { const details = JSON.parse(execution.responseBody || "{}"); if (details.error) failure = details.error; } catch { /* provider/runtime error may not be JSON */ }
+        if (execution.responseStatusCode === 503) failure = "AI image generation is not configured yet. The workspace administrator must add the server-side image provider key in Appwrite.";
+        throw new Error(failure);
+      }
+      if (execution.status !== "completed") throw new Error("Image generation is still processing. Please retry in a moment.");
+      const result = JSON.parse(execution.responseBody || "{}") as { imageBase64?: string; mimeType?: string; error?: string };
+      if (execution.responseStatusCode && execution.responseStatusCode >= 400) throw new Error(result.error || "Image generation failed.");
+      if (!result.imageBase64) throw new Error(result.error || "The image provider returned no image.");
+      const binary = atob(result.imageBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+      const mimeType = result.mimeType || "image/png";
+      const extension = mimeType === "image/webp" ? "webp" : mimeType === "image/jpeg" ? "jpg" : "png";
+      const generatedFile = new File([bytes], `postflow-ai-${Date.now()}.${extension}`, { type: mimeType });
+      setImage(generatedFile);
+      setNotice("Image generated. It is ready to preview and will be saved to your private Appwrite media storage when you save this post.");
+    } catch (error) { setNotice("AI image generation failed: " + message(error)); }
+    finally { setAiImageBusy(false); }
+  }
+
   async function savePost(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!caption.trim()) { setNotice("Add a caption before saving."); return; }
@@ -157,6 +193,16 @@ export default function ContentStudio({ user }: { user: Models.User<Models.Prefe
         <div className="studio-card-head"><div><span className="studio-kicker">NEW CONTENT</span><h2>Start with an idea</h2></div><span className="studio-icon"><Sparkles size={19}/></span></div>
         <label className="studio-label">What's the post about?<textarea value={idea} onChange={e=>setIdea(e.target.value)} placeholder="Example: Introduce our new collection and explain what makes it useful..." rows={3}/></label>
         <button type="button" className="studio-assist" onClick={()=>void prepareBrief()} disabled={aiBusy}>{aiBusy?<LoaderCircle className="spin" size={16}/>:<Sparkles size={16}/>} {aiBusy?"Generating...":AI_FUNCTION_ID?"Generate with AI":"Prepare a starter draft"} <span>{AI_FUNCTION_ID?"Function deployed":"Setup pending"}</span></button>
+        <section className="ai-image-panel">
+          <div className="ai-image-heading"><span className="studio-icon"><ImagePlus size={18}/></span><div><b>AI image creator</b><small>Generate an original visual for this post</small></div></div>
+          <label className="studio-label">Describe the image<textarea value={aiImagePrompt} onChange={e=>setAiImagePrompt(e.target.value)} placeholder="Example: A premium product photo of a handmade skincare bottle on a warm natural stone surface..." rows={3}/></label>
+          <div className="ai-image-options">
+            <label className="studio-label">Visual style<select value={aiImageStyle} onChange={e=>setAiImageStyle(e.target.value)}><option value="photorealistic">Photorealistic</option><option value="editorial">Editorial</option><option value="minimal">Minimal</option><option value="illustration">Illustration</option><option value="3d">3D render</option><option value="watercolor">Watercolor</option></select></label>
+            <label className="studio-label">Format<select value={aiImageAspect} onChange={e=>setAiImageAspect(e.target.value)}><option value="square">Square · 1:1</option><option value="portrait">Portrait · 2:3</option><option value="landscape">Landscape · 3:2</option></select></label>
+          </div>
+          <button type="button" className="studio-assist ai-image-generate" onClick={()=>void generateAIImage()} disabled={aiImageBusy}>{aiImageBusy?<LoaderCircle className="spin" size={16}/>:<Sparkles size={16}/>} {aiImageBusy?"Creating image...":"Generate AI image"} <span>Uses AI credits</span></button>
+          {image && <div className="ai-image-ready"><span>Image ready for this post</span><button type="button" onClick={()=>{const url=URL.createObjectURL(image);const anchor=document.createElement("a");anchor.href=url;anchor.download=image.name;anchor.click();URL.revokeObjectURL(url);}}>Download image</button></div>}
+        </section>
         <form onSubmit={savePost} className="studio-form">
           <label className="studio-label">Post title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Give this post a name"/></label>
           <label className="studio-label">Caption<textarea value={caption} onChange={e=>setCaption(e.target.value)} placeholder="Write your caption here..." rows={7} required/></label>
