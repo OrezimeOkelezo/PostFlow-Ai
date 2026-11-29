@@ -10,6 +10,7 @@ import { ID, Query, TablesDB } from "appwrite";
 import type { Models } from "appwrite";
 import { account, appwriteConfigured, appwriteConfigurationHint } from "./lib/appwrite";
 import ContentStudio from "./components/ContentStudio";
+import BrandMark from "./components/BrandMark";
 import { AccountsPage, AnalyticsPage, CalendarPage, IdeasPage, SettingsPage } from "./components/WorkspacePages";
 import { client } from "./lib/appwrite";
 
@@ -70,7 +71,7 @@ function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Models.User<M
     <main className="auth-layout">
       <section className="auth-showcase">
         <a className="brand-lockup" href="#home" aria-label="POSTFLOW AI home">
-          <span className="brand-mark"><Send size={19} /></span>
+          <span className="brand-mark"><BrandMark size={25} /></span>
           <span>postflow<span className="brand-ai">.ai</span></span>
         </a>
         <div className="showcase-copy">
@@ -89,7 +90,7 @@ function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Models.User<M
       <section className="auth-panel">
         <div className="auth-topline"><span>WELCOME TO POSTFLOW</span><span className="secure-label"><ShieldCheck size={14} /> Secure workspace</span></div>
         <div className="auth-card">
-          <div className="mobile-brand brand-lockup"><span className="brand-mark"><Send size={18} /></span><span>postflow<span className="brand-ai">.ai</span></span></div>
+          <div className="mobile-brand brand-lockup"><span className="brand-mark"><BrandMark size={24} /></span><span>postflow<span className="brand-ai">.ai</span></span></div>
           <span className="eyebrow auth-eyebrow">{mode === "signup" ? "GET STARTED" : "WELCOME BACK"}</span>
           <h2>{mode === "signup" ? "Create your account" : "Sign in to your space"}</h2>
           <p className="auth-subtitle">{mode === "signup" ? "A more organised way to show up online starts here." : "Pick up where your content journey paused."}</p>
@@ -142,7 +143,7 @@ function Dashboard({ user, onSignOut, onUserUpdated }: { user: Models.User<Model
     <div className="app-shell">
       {sidebarOpen && <button className="sidebar-scrim" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
       <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
-        <a className="brand-lockup sidebar-brand" href="#overview"><span className="brand-mark"><Send size={18} /></span><span>postflow<span className="brand-ai">.ai</span></span></a>
+        <a className="brand-lockup sidebar-brand" href="#overview"><span className="brand-mark"><BrandMark size={24} /></span><span>postflow<span className="brand-ai">.ai</span></span></a>
         <div className="workspace-switch"><span className="workspace-avatar">P</span><span><b>Personal workspace</b><small>Free workspace</small></span><ChevronDown size={15} /></div>
         <span className="nav-caption">WORKSPACE</span>
         <nav className="main-nav">
@@ -228,7 +229,7 @@ export default function App() {
   }
 
   if (checkingSession) {
-    return <div className="loading-screen"><span className="brand-mark"><Send size={19} /></span><LoaderCircle className="spin" size={20} /><p>Preparing your workspace...</p></div>;
+    return <div className="loading-screen"><span className="brand-mark"><BrandMark size={25} /></span><LoaderCircle className="spin" size={20} /><p>Preparing your workspace...</p></div>;
   }
 
   return user
