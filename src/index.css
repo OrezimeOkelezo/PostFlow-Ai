@@ -11,7 +11,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b8ad
 .auth-showcase{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;padding:42px clamp(36px,6vw,92px);overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 18%,rgba(125,104,235,.35),transparent 34%),radial-gradient(circle at 8% 90%,rgba(71,79,154,.28),transparent 35%),#171827}
 .auth-showcase:after{content:"";position:absolute;width:470px;height:470px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-210px;bottom:7%;box-shadow:0 0 0 55px rgba(255,255,255,.018),0 0 0 110px rgba(255,255,255,.014)}
 .brand-lockup{display:inline-flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.8px;width:max-content}
-.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:#fff;background:linear-gradient(145deg,#9584ff,#6652d7);box-shadow:0 7px 20px rgba(105,83,219,.25)}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid #e8f0fb;box-shadow:0 5px 16px rgba(20,90,170,.09)}
 .brand-ai{color:#a89bff}
 .showcase-copy{position:relative;z-index:1;max-width:520px;margin:50px 0 70px}
 .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:1.55px;color:#8b7cf0}
