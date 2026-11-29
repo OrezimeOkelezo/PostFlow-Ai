@@ -33,7 +33,7 @@ export default async ({ req, res, log, error }) => {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.5-flare",
+        model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-1",
         prompt: `${prompt}\\n\\nArt direction: ${styleGuidance[style]} Create an original social media visual. Avoid watermarks, brand logos and invented legible text.`,
         size,
         quality: "medium",
