@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 export default function BrandMark({ size = 22 }: { size?: number }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
