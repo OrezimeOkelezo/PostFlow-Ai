@@ -229,7 +229,7 @@ export default function App() {
     }
   }
 
-  const isStudioRoute = window.location.hash === "#studio";
+  const isStudioRoute = new URLSearchParams(window.location.search).get("studio") === "1";
   if (!isStudioRoute) return <Newsroom />;
 
   if (checkingSession) {
