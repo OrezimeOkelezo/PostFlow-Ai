@@ -65,3 +65,32 @@ Add Web platforms for `localhost` and `orezimeokelezo.github.io` in Appwrite Con
 - Social publishing must only occur after explicit account authorization and platform approval.
 
 **Status:** The authentication foundation and Appwrite-backed Content Studio are implemented. This is not yet a production auto-publishing service.
+
+## POSTFLOW Global Newsroom (new direction)
+
+The public homepage is now a global newsroom experience. The previous social-content workspace remains available as a separate creator dashboard at:
+
+`https://orezimeokelezo.github.io/PostFlow-Ai/?studio=1`
+
+### News discovery function
+
+The public newsroom calls the Appwrite Function ID `postflow-discover-news`. Deploy the source in `functions/discover-news` with:
+
+- Runtime: Node.js 22
+- Entrypoint: `src/main.js`
+- Execute permission: allow public/any execution because the public newsroom is not signed in
+- No API key is required for the current GDELT discovery endpoint
+
+After creating the function in Appwrite Console, deploy its source and make sure the function ID is exactly `postflow-discover-news`.
+
+The function currently discovers source links and headlines from GDELT for the selected category. It does **not** generate full AI articles, create editorial images, or auto-publish stories yet. Discovery results are leads, not verified facts. The public page links readers to the original publisher.
+
+### Next implementation stages
+
+1. Deploy and test `postflow-discover-news` in Appwrite.
+2. Add source retrieval and an AI writing function that creates original summaries/articles with citations and checks for duplicate or conflicting reports.
+3. Add AI editorial image generation and safe image storage.
+4. Add a publishing queue, scheduling and editorial controls. Sensitive or conflicting stories should wait for a human check.
+5. Connect social publishing only through authorised platform APIs and approved account permissions.
+
+The creator dashboard remains a separate private route. The public newsroom is intended for readers and should not require an account.
