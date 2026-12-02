@@ -10,6 +10,7 @@ import { ID, Query, TablesDB } from "appwrite";
 import type { Models } from "appwrite";
 import { account, appwriteConfigured, appwriteConfigurationHint } from "./lib/appwrite";
 import ContentStudio from "./components/ContentStudio";
+import Newsroom from "./components/Newsroom";
 import BrandMark from "./components/BrandMark";
 import { AccountsPage, AnalyticsPage, CalendarPage, IdeasPage, SettingsPage } from "./components/WorkspacePages";
 import { client } from "./lib/appwrite";
@@ -227,6 +228,9 @@ export default function App() {
       setUser(null);
     }
   }
+
+  const isStudioRoute = window.location.hash === "#studio";
+  if (!isStudioRoute) return <Newsroom />;
 
   if (checkingSession) {
     return <div className="loading-screen"><span className="brand-mark"><BrandMark size={25} /></span><LoaderCircle className="spin" size={20} /><p>Preparing your workspace...</p></div>;
