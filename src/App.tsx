@@ -4,13 +4,15 @@ import {
   Activity, ArrowRight, ArrowUpRight, Bell, CalendarDays, ChevronDown,
   CircleHelp, Clock3, FileImage, Home, Instagram, LayoutGrid, Link2,
   LoaderCircle, LogOut, Menu, MessageSquareText, Plus, Send, Settings2,
-  ShieldCheck, Sparkles, WandSparkles
+  ShieldCheck, Sparkles, WandSparkles, Newspaper
 } from "lucide-react";
 import { ID, Query, TablesDB } from "appwrite";
 import type { Models } from "appwrite";
 import { account, appwriteConfigured, appwriteConfigurationHint } from "./lib/appwrite";
 import ContentStudio from "./components/ContentStudio";
 import Newsroom from "./components/Newsroom";
+import NewsEditor from "./components/NewsEditor";
+import "./components/news-editor.css";
 import BrandMark from "./components/BrandMark";
 import { AccountsPage, AnalyticsPage, CalendarPage, IdeasPage, SettingsPage } from "./components/WorkspacePages";
 import { client } from "./lib/appwrite";
@@ -25,6 +27,7 @@ type DashboardPost = Models.Row & { ownerId: string; status?: string };
 const navItems = [
   { label: "Overview", icon: Home },
   { label: "Content studio", icon: WandSparkles, tag: "AI" },
+  { label: "Newsroom", icon: Newspaper, tag: "AI" },
   { label: "Calendar", icon: CalendarDays },
   { label: "Social accounts", icon: Link2 },
   { label: "Ideas & trends", icon: Sparkles },
@@ -184,6 +187,8 @@ function Dashboard({ user, onSignOut, onUserUpdated }: { user: Models.User<Model
             </>
           ) : active === "Content studio" ? (
             <ContentStudio user={user} />
+          ) : active === "Newsroom" ? (
+            <NewsEditor user={user} />
           ) : active === "Calendar" ? (
             <CalendarPage user={user} />
           ) : active === "Social accounts" ? (
