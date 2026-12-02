@@ -44,7 +44,7 @@ export default function NewsEditor({user}:{user:Models.User<Models.Preferences>}
  async function generateArticle() {
    setBusy("writing"); setNotice("");
    try {
-     const result=await functions.createExecution({functionId:"postflow-ai-news",body:JSON.stringify({sourceTitle:article.sourceTitle,sourceUrl:article.sourceUrl,sourceText,category:article.category,instruction}),async:false});
+     const result=await functions.createExecution({functionId:"postflow-ai-image",body:JSON.stringify({action:"generate-article",sourceTitle:article.sourceTitle,sourceUrl:article.sourceUrl,sourceText,category:article.category,instruction}),async:false});
      if(result.responseStatusCode>=400) { const p=JSON.parse(result.responseBody||"{}"); throw new Error(p.error||"Article generation failed."); }
      const generated=JSON.parse(result.responseBody) as Partial<Article>;
      setArticle(old=>({...old,...generated,sourceUrl:old.sourceUrl,sourceTitle:old.sourceTitle,status:"draft"}));
