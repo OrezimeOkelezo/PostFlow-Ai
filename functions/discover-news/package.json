@@ -1,0 +1,7 @@
+{
+  "name": "postflow-ai-discover-news",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/main.js" }
+}
